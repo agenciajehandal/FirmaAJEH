@@ -26,6 +26,7 @@ clasico de escritorio solo pinta el primer frame, asi que ahi se ve el logo
 quieto y entero, nunca vacio.
 """
 import hashlib
+import html
 import math
 import os
 
@@ -358,8 +359,8 @@ TEXTO = '#224A74'
 FUENTE = "Arial,Helvetica,sans-serif"
 
 
-def firma_html(base):
-    p = PERSONA
+def firma_html(base, p=None):
+    p = p or PERSONA
 
     def fila(icono, alt, texto, href):
         # icono oficial en su celda (Outlook no alinea bien una imagen dentro
@@ -411,8 +412,8 @@ def firma_html(base):
    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
     <tr><td colspan="2" style="font-family:{FUENTE};font-size:17px;line-height:21px;font-weight:bold;color:{TEXTO};white-space:nowrap;">{p['nombre']}</td></tr>
     <tr><td colspan="2" style="padding:0 0 5px;font-family:{FUENTE};font-size:12px;line-height:16px;color:{TEXTO};white-space:nowrap;">{p['cargo']}</td></tr>
-    {fila('telefono', 'Tel.', p['tel'][0], p['tel'][1])}
-    {fila('whatsapp', 'WhatsApp', p['whatsapp'][0], p['whatsapp'][1])}
+    {fila('telefono', 'Tel.', p['tel'][0], p['tel'][1]) if p.get('tel') else ''}
+    {fila('whatsapp', 'WhatsApp', p['whatsapp'][0], p['whatsapp'][1]) if p.get('whatsapp') else ''}
     {fila('web', 'Web', 'www.agenciajehandal.com', WEB)}
     {fila('ubicacion', 'Dir.', DIRECCION[0], DIRECCION[1])}
    </table>
@@ -446,7 +447,14 @@ def outlook(base, nombre='Firma6.htm'):
     #                     correo. Funciona sin publicar nada. La instala
     #                     instalar-outlook.ps1.
     os.makedirs(os.path.join(AQUI, 'outlook'), exist_ok=True)
-    htm = f'''<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+    with open(os.path.join(AQUI, 'outlook', nombre), 'w', encoding='utf-8') as fh:
+        fh.write(outlook_htm(base))
+    _txt_outlook()
+
+
+def outlook_htm(base, p=None):
+    """Documento .htm de firma de Outlook clasico para la persona p."""
+    return f'''<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="Generator" content="Microsoft Word 15 (filtered medium)">
@@ -457,13 +465,14 @@ def outlook(base, nombre='Firma6.htm'):
 </head>
 <body lang="ES" link="{TEXTO}" vlink="{TEXTO}" style="margin:0;padding:0;">
 <div class="MsoNormal">
-{firma_html(base)}
+{firma_html(base, p)}
 </div>
 </body>
 </html>
 '''
-    with open(os.path.join(AQUI, 'outlook', nombre), 'w', encoding='utf-8') as fh:
-        fh.write(htm)
+
+
+def _txt_outlook():
     p = PERSONA
     txt = (f"{p['nombre']}\n{p['cargo']}\n\n"
            f"Tel.:     {p['tel'][0]}\nWhatsApp: {p['whatsapp'][0]}\n"
@@ -500,8 +509,233 @@ de esta página son las mismas que usa la firma de Outlook desde {SITIO}</p>
 </body>
 </html>
 '''
+    with open(os.path.join(AQUI, 'vista-previa.html'), 'w', encoding='utf-8') as fh:
+        fh.write(pag)
+
+
+# --- Pagina con las firmas de todos los empleados ----------------------------
+# El correo de la agencia (iPage) no admite firma central: cada empleado la
+# pone en su programa. index.html lista una firma por persona, sacada de
+# empleados.csv, con botones para copiarla (Outlook nuevo, web, Gmail, iPhone),
+# copiar solo el texto (Android) o descargar el .htm para Outlook clasico.
+# Las imagenes son las de SITIO: iguales para todos, solo cambia el texto.
+EMPLEADOS_CSV = os.path.join(AQUI, 'empleados.csv')
+
+
+def _telefono(valor):
+    """'+(504) 2617-8899', '504 26178899' o '2617-8899' -> (texto, digitos)."""
+    d = ''.join(c for c in valor if c.isdigit())
+    if not d:
+        return None
+    if len(d) == 8:
+        d = '504' + d
+    if d.startswith('504') and len(d) == 11:
+        texto = '+(504) %s-%s' % (d[3:7], d[7:])
+    else:
+        texto = valor.strip()
+    return texto, d
+
+
+def leer_empleados():
+    import csv
+    gente = []
+    with open(EMPLEADOS_CSV, encoding='utf-8-sig', newline='') as fh:
+        for f in csv.DictReader(fh):
+            f = {k.strip().lower(): (v or '').strip() for k, v in f.items() if k}
+            if not f.get('nombre'):
+                continue
+            p = {'nombre': html.escape(f['nombre']), 'cargo': html.escape(f.get('cargo', '')),
+                 'nombre_plano': f['nombre']}
+            t = _telefono(f.get('telefono', ''))
+            p['tel'] = (t[0], 'tel:+' + t[1]) if t else None
+            w = _telefono(f.get('whatsapp', ''))
+            p['whatsapp'] = (w[0], 'https://wa.me/' + w[1]) if w else None
+            gente.append(p)
+    return gente
+
+
+def texto_plano(p):
+    lineas = [p['nombre_plano'] if 'nombre_plano' in p else p['nombre'], html.unescape(p['cargo']), '']
+    if p.get('tel'):
+        lineas.append('Tel.: ' + p['tel'][0])
+    if p.get('whatsapp'):
+        lineas.append('WhatsApp: ' + p['whatsapp'][0])
+    lineas += ['www.agenciajehandal.com', DIRECCION[0], '',
+               'Agencia J. E. Handal S.A. de C.V. · Grupo ATRIA']
+    return '\n'.join(lineas)
+
+
+def _sin_acentos(s):
+    import unicodedata
+    s = unicodedata.normalize('NFKD', s)
+    return ''.join(c for c in s if not unicodedata.combining(c) and (c.isalnum() or c in ' -.'))
+
+
+def pagina_firmas():
+    import json
+    gente = leer_empleados()
+    tarjetas, datos = [], []
+    for i, p in enumerate(gente):
+        firma = firma_html(SITIO, p)
+        datos.append({
+            'html': firma,
+            'texto': texto_plano(p),
+            'outlook': outlook_htm(SITIO, p),
+            'archivo': 'Firma AJEH - %s.htm' % _sin_acentos(p['nombre_plano']).strip(),
+        })
+        tarjetas.append(f'''<section class="tarjeta" data-buscar="{html.escape((p['nombre_plano'] + ' ' + html.unescape(p['cargo'])).lower())}">
+  <header><h2>{p['nombre']}</h2><p>{p['cargo']}</p></header>
+  <div class="marco"><div class="firma" id="firma-{i}">{firma}</div></div>
+  <div class="botones">
+    <button type="button" class="principal" data-accion="copiar" data-i="{i}">Copiar firma</button>
+    <button type="button" data-accion="texto" data-i="{i}">Copiar solo texto</button>
+    <button type="button" data-accion="outlook" data-i="{i}">Descargar para Outlook</button>
+  </div>
+</section>''')
+    datos_json = json.dumps(datos, ensure_ascii=False).replace('</', '<\\/')
+    pag = f'''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Firmas de correo — Agencia J. E. Handal</title>
+<style>
+  :root {{ --azul:{AZ}; --marino:{TEXTO}; --rojo:{RJ}; --fondo:#eef1f5; --linea:#d9e0e8; }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; font-family:system-ui,"Segoe UI",Arial,sans-serif; background:var(--fondo); color:#1f2a37; }}
+  .cabecera {{ background:#fff; border-bottom:4px solid var(--azul); }}
+  .cabecera .dentro {{ max-width:760px; margin:0 auto; padding:22px 20px 18px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }}
+  .cabecera img {{ width:180px; height:auto; }}
+  .cabecera h1 {{ margin:0; font-size:22px; color:var(--marino); }}
+  .cabecera p {{ margin:4px 0 0; font-size:14px; color:#5b6878; }}
+  main {{ max-width:760px; margin:0 auto; padding:24px 20px 60px; }}
+  .buscar {{ width:100%; padding:12px 14px; font-size:16px; border:1px solid var(--linea); border-radius:8px; background:#fff; margin-bottom:20px; }}
+  .tarjeta {{ background:#fff; border-radius:10px; box-shadow:0 1px 6px rgba(0,0,0,.07); padding:20px 22px; margin-bottom:18px; }}
+  .tarjeta header h2 {{ margin:0; font-size:18px; color:var(--marino); }}
+  .tarjeta header p {{ margin:2px 0 14px; font-size:14px; color:#5b6878; }}
+  .marco {{ border:1px solid var(--linea); border-radius:8px; padding:18px; overflow-x:auto; background:#fff; }}
+  .botones {{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }}
+  button {{ font:inherit; font-size:14px; padding:9px 16px; border-radius:7px; border:1px solid var(--azul); background:#fff; color:var(--azul); cursor:pointer; }}
+  button.principal {{ background:var(--azul); color:#fff; }}
+  button:hover {{ filter:brightness(.95); }}
+  button:focus-visible {{ outline:3px solid #9cc3ea; outline-offset:2px; }}
+  details {{ background:#fff; border-radius:10px; padding:16px 22px; margin-bottom:22px; box-shadow:0 1px 6px rgba(0,0,0,.07); }}
+  summary {{ cursor:pointer; font-weight:600; color:var(--marino); }}
+  details h3 {{ font-size:15px; margin:18px 0 6px; color:var(--marino); }}
+  details ol {{ margin:0; padding-left:20px; font-size:14px; line-height:1.55; }}
+  code {{ background:#eef1f5; padding:1px 5px; border-radius:4px; }}
+  .aviso {{ position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#1f2a37; color:#fff; padding:10px 18px; border-radius:8px; font-size:14px; opacity:0; transition:opacity .2s; pointer-events:none; }}
+  .aviso.ver {{ opacity:1; }}
+  .vacio {{ display:none; color:#5b6878; }}
+</style>
+</head>
+<body>
+<div class="cabecera"><div class="dentro">
+  <img src="{SITIO}firma6-logo.gif" alt="Agencia J. E. Handal">
+  <div><h1>Firmas de correo</h1><p>Busca tu nombre, copia tu firma y pégala en tu programa de correo.</p></div>
+</div></div>
+<main>
+<details>
+  <summary>Cómo poner la firma en cada programa</summary>
+  <h3>Outlook clásico (Windows)</h3>
+  <ol>
+    <li>Pulsa <b>Descargar para Outlook</b> en tu firma.</li>
+    <li>Pulsa <code>Windows + R</code>, escribe <code>%APPDATA%\\Microsoft\\Signatures</code> y pulsa Enter.</li>
+    <li>Mueve ahí el archivo descargado y reinicia Outlook.</li>
+    <li>En <b>Archivo › Opciones › Correo › Firmas</b>, elige tu firma para mensajes nuevos y para respuestas.</li>
+  </ol>
+  <h3>Outlook nuevo y Outlook en la web</h3>
+  <ol>
+    <li>Pulsa <b>Copiar firma</b>.</li>
+    <li>Ve a <b>Configuración › Cuentas › Firmas</b>, crea una nueva y pega con <code>Ctrl + V</code>.</li>
+    <li>Guárdala y elígela para mensajes nuevos y respuestas.</li>
+  </ol>
+  <h3>Gmail (en la computadora)</h3>
+  <ol>
+    <li>Pulsa <b>Copiar firma</b>.</li>
+    <li>En Gmail: <b>Configuración › Ver todos los ajustes › General › Firma › Crear</b> y pega.</li>
+    <li>Baja hasta el final y pulsa <b>Guardar cambios</b>.</li>
+  </ol>
+  <h3>Correo web de iPage</h3>
+  <ol>
+    <li>Pulsa <b>Copiar firma</b>.</li>
+    <li>En la configuración de tu cuenta, busca <b>Firma</b>, activa el editor con formato (HTML) y pega.</li>
+  </ol>
+  <h3>iPhone (app Mail)</h3>
+  <ol>
+    <li>Abre esta página en el iPhone y pulsa <b>Copiar firma</b>.</li>
+    <li>Ve a <b>Ajustes › Apps › Mail › Firma</b> y pega.</li>
+  </ol>
+  <h3>Android (Gmail u Outlook)</h3>
+  <ol>
+    <li>Estas apps solo aceptan texto: pulsa <b>Copiar solo texto</b>.</li>
+    <li>En la app: <b>Configuración › tu cuenta › Firma</b> y pega.</li>
+  </ol>
+</details>
+<input class="buscar" type="search" placeholder="Buscar por nombre o cargo…" aria-label="Buscar por nombre o cargo">
+{''.join(tarjetas)}
+<p class="vacio">No hay ninguna firma con ese nombre.</p>
+</main>
+<div class="aviso" role="status" aria-live="polite"></div>
+<script type="application/json" id="datos">{datos_json}</script>
+<script>
+const datos = JSON.parse(document.getElementById('datos').textContent);
+const aviso = document.querySelector('.aviso');
+function avisar(t) {{ aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(avisar.t); avisar.t = setTimeout(() => aviso.classList.remove('ver'), 2600); }}
+function copiarSeleccion(nodo) {{
+  const r = document.createRange(); r.selectNodeContents(nodo);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  const ok = document.execCommand('copy'); s.removeAllRanges(); return ok;
+}}
+async function copiarFirma(i) {{
+  const d = datos[i];
+  try {{
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {{
+      await navigator.clipboard.write([new ClipboardItem({{
+        'text/html': new Blob([d.html], {{type: 'text/html'}}),
+        'text/plain': new Blob([d.texto], {{type: 'text/plain'}}) }})]);
+      return true;
+    }}
+  }} catch (e) {{}}
+  return copiarSeleccion(document.getElementById('firma-' + i));
+}}
+async function copiarTexto(i) {{
+  try {{ await navigator.clipboard.writeText(datos[i].texto); return true; }}
+  catch (e) {{ const t = document.createElement('textarea'); t.value = datos[i].texto; document.body.appendChild(t); t.select();
+    const ok = document.execCommand('copy'); t.remove(); return ok; }}
+}}
+function descargar(i) {{
+  const d = datos[i];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([d.outlook], {{type: 'text/html;charset=utf-8'}}));
+  a.download = d.archivo; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}}
+document.addEventListener('click', async e => {{
+  const b = e.target.closest('button[data-accion]'); if (!b) return;
+  const i = +b.dataset.i;
+  if (b.dataset.accion === 'copiar') avisar(await copiarFirma(i) ? 'Firma copiada: pégala en tu programa de correo' : 'No se pudo copiar: selecciónala y usa Ctrl + C');
+  if (b.dataset.accion === 'texto') avisar(await copiarTexto(i) ? 'Texto de la firma copiado' : 'No se pudo copiar el texto');
+  if (b.dataset.accion === 'outlook') {{ descargar(i); avisar('Descargado: sigue los pasos de «Outlook clásico»'); }}
+}});
+const buscar = document.querySelector('.buscar');
+buscar.addEventListener('input', () => {{
+  const q = buscar.value.trim().toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+  let n = 0;
+  document.querySelectorAll('.tarjeta').forEach(t => {{
+    const ok = t.dataset.buscar.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').includes(q);
+    t.hidden = !ok; n += ok;
+  }});
+  document.querySelector('.vacio').style.display = n ? 'none' : 'block';
+}});
+</script>
+</body>
+</html>
+'''
     with open(os.path.join(AQUI, 'index.html'), 'w', encoding='utf-8') as fh:
         fh.write(pag)
+    return len(gente)
 
 
 # --- Principal ---------------------------------------------------------------
@@ -518,6 +752,7 @@ if __name__ == '__main__':
     outlook(SITIO)
     outlook('Firma6_archivos/', 'Firma6-local.htm')
     vista_previa()
+    print('index.html: %d firmas (empleados.csv)' % pagina_firmas())
     for nombre in REDES:
         ruta = os.path.join(AQUI, 'firma6-%s.png' % nombre)
         # aire en el borde: los circulos tocaban el limite de la imagen y

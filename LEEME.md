@@ -90,3 +90,22 @@ guardarlo como PDF (`SaveAs2(ruta, 17)`); Word pinta igual que Outlook.
   la tira del grupo lleva 8 px de holgura.
 - `quantize(palette=...)` de Pillow manda el blanco a 252: el GIF fija a mano
   la entrada del fondo en blanco puro.
+
+## Página de firmas para todo el personal
+
+`index.html` (https://firmacorreoageh.netlify.app/) muestra una firma por cada
+fila de `empleados.csv`, con buscador y tres botones por persona: **Copiar
+firma** (Outlook nuevo y web, Gmail, webmail de iPage, iPhone), **Copiar solo
+texto** (apps de Android) y **Descargar para Outlook** (el `.htm` para
+`%APPDATA%\Microsoft\Signatures` en Outlook clásico). Las instrucciones para cada
+programa están en la propia página. La vista de una sola firma pasó a
+`vista-previa.html`.
+
+Para agregar o cambiar a alguien: editar `empleados.csv` (columnas
+`nombre,cargo,telefono,whatsapp`; teléfono y WhatsApp aceptan `2617-8899` o
+`+(504) 2617-8899`, y una celda vacía quita esa fila de la firma), correr
+`python generar-firma6.py` y subir a GitHub. El CSV no se sirve en el sitio
+(`_redirects`).
+
+Por qué una página: el correo está en iPage (POP3, MX webhost4life), que no
+permite una firma central; cada persona la pone en su programa.

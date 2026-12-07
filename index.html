@@ -3,57 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Firma 6 — Agencia J. E. Handal</title>
+<meta name="robots" content="noindex, nofollow">
+<title>Firmas de correo — Agencia J. E. Handal</title>
 <style>
-  body { font-family: system-ui, Segoe UI, Arial, sans-serif; background:#eef1f5; margin:0; padding:40px 20px; color:#222; }
-  .hoja { max-width:680px; margin:0 auto; background:#fff; border-radius:10px; padding:28px 32px; box-shadow:0 2px 12px rgba(0,0,0,.08); }
-  .cab { font-size:13px; color:#666; border-bottom:1px solid #eee; padding-bottom:12px; margin-bottom:18px; }
-  .cuerpo { font-family:Calibri,Arial,sans-serif; font-size:15px; margin:0 0 26px; }
-  p.nota { max-width:680px; margin:18px auto 0; font-size:13px; color:#666; }
+  :root { --azul:#2463A0; --marino:#224A74; --rojo:#E31E25; --fondo:#eef1f5; --linea:#d9e0e8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,"Segoe UI",Arial,sans-serif; background:var(--fondo); color:#1f2a37; }
+  .cabecera { background:#fff; border-bottom:4px solid var(--azul); }
+  .cabecera .dentro { max-width:760px; margin:0 auto; padding:22px 20px 18px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  .cabecera img { width:180px; height:auto; }
+  .cabecera h1 { margin:0; font-size:22px; color:var(--marino); }
+  .cabecera p { margin:4px 0 0; font-size:14px; color:#5b6878; }
+  main { max-width:760px; margin:0 auto; padding:24px 20px 60px; }
+  .buscar { width:100%; padding:12px 14px; font-size:16px; border:1px solid var(--linea); border-radius:8px; background:#fff; margin-bottom:20px; }
+  .tarjeta { background:#fff; border-radius:10px; box-shadow:0 1px 6px rgba(0,0,0,.07); padding:20px 22px; margin-bottom:18px; }
+  .tarjeta header h2 { margin:0; font-size:18px; color:var(--marino); }
+  .tarjeta header p { margin:2px 0 14px; font-size:14px; color:#5b6878; }
+  .marco { border:1px solid var(--linea); border-radius:8px; padding:18px; overflow-x:auto; background:#fff; }
+  .botones { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  button { font:inherit; font-size:14px; padding:9px 16px; border-radius:7px; border:1px solid var(--azul); background:#fff; color:var(--azul); cursor:pointer; }
+  button.principal { background:var(--azul); color:#fff; }
+  button:hover { filter:brightness(.95); }
+  button:focus-visible { outline:3px solid #9cc3ea; outline-offset:2px; }
+  details { background:#fff; border-radius:10px; padding:16px 22px; margin-bottom:22px; box-shadow:0 1px 6px rgba(0,0,0,.07); }
+  summary { cursor:pointer; font-weight:600; color:var(--marino); }
+  details h3 { font-size:15px; margin:18px 0 6px; color:var(--marino); }
+  details ol { margin:0; padding-left:20px; font-size:14px; line-height:1.55; }
+  code { background:#eef1f5; padding:1px 5px; border-radius:4px; }
+  .aviso { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#1f2a37; color:#fff; padding:10px 18px; border-radius:8px; font-size:14px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .aviso.ver { opacity:1; }
+  .vacio { display:none; color:#5b6878; }
 </style>
 </head>
 <body>
-<div class="hoja">
-  <div class="cab"><b>Para:</b> cliente@ejemplo.com &nbsp;·&nbsp; <b>Asunto:</b> Vista previa de la firma</div>
-  <div class="cuerpo">Buen día,<br><br>Así se verá la firma al final de cada correo.<br><br>Saludos,</div>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+<div class="cabecera"><div class="dentro">
+  <img src="https://firmacorreoageh.netlify.app/firma6-logo.gif" alt="Agencia J. E. Handal">
+  <div><h1>Firmas de correo</h1><p>Busca tu nombre, copia tu firma y pégala en tu programa de correo.</p></div>
+</div></div>
+<main>
+<details>
+  <summary>Cómo poner la firma en cada programa</summary>
+  <h3>Outlook clásico (Windows)</h3>
+  <ol>
+    <li>Pulsa <b>Descargar para Outlook</b> en tu firma.</li>
+    <li>Pulsa <code>Windows + R</code>, escribe <code>%APPDATA%\Microsoft\Signatures</code> y pulsa Enter.</li>
+    <li>Mueve ahí el archivo descargado y reinicia Outlook.</li>
+    <li>En <b>Archivo › Opciones › Correo › Firmas</b>, elige tu firma para mensajes nuevos y para respuestas.</li>
+  </ol>
+  <h3>Outlook nuevo y Outlook en la web</h3>
+  <ol>
+    <li>Pulsa <b>Copiar firma</b>.</li>
+    <li>Ve a <b>Configuración › Cuentas › Firmas</b>, crea una nueva y pega con <code>Ctrl + V</code>.</li>
+    <li>Guárdala y elígela para mensajes nuevos y respuestas.</li>
+  </ol>
+  <h3>Gmail (en la computadora)</h3>
+  <ol>
+    <li>Pulsa <b>Copiar firma</b>.</li>
+    <li>En Gmail: <b>Configuración › Ver todos los ajustes › General › Firma › Crear</b> y pega.</li>
+    <li>Baja hasta el final y pulsa <b>Guardar cambios</b>.</li>
+  </ol>
+  <h3>Correo web de iPage</h3>
+  <ol>
+    <li>Pulsa <b>Copiar firma</b>.</li>
+    <li>En la configuración de tu cuenta, busca <b>Firma</b>, activa el editor con formato (HTML) y pega.</li>
+  </ol>
+  <h3>iPhone (app Mail)</h3>
+  <ol>
+    <li>Abre esta página en el iPhone y pulsa <b>Copiar firma</b>.</li>
+    <li>Ve a <b>Ajustes › Apps › Mail › Firma</b> y pega.</li>
+  </ol>
+  <h3>Android (Gmail u Outlook)</h3>
+  <ol>
+    <li>Estas apps solo aceptan texto: pulsa <b>Copiar solo texto</b>.</li>
+    <li>En la app: <b>Configuración › tu cuenta › Firma</b> y pega.</li>
+  </ol>
+</details>
+<input class="buscar" type="search" placeholder="Buscar por nombre o cargo…" aria-label="Buscar por nombre o cargo">
+<section class="tarjeta" data-buscar="jarvis zúniga diseñador gráfico">
+  <header><h2>Jarvis Zúniga</h2><p>Diseñador Gráfico</p></header>
+  <div class="marco"><div class="firma" id="firma-0"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
  <tr>
   <td valign="middle" style="padding:0 16px 0 0;">
    <a href="https://agenciajehandal.com/" target="_blank" title="Visite Agencia J. E. Handal" style="text-decoration:none;border:0;">
-    <img src="firma6-logo.gif" width="254" height="56" border="0" alt="Agencia J. E. Handal - Industrial Sewing Equipment and Supplies" style="display:block;width:254px;height:56px;border:0;outline:none;text-decoration:none;">
+    <img src="https://firmacorreoageh.netlify.app/firma6-logo.gif" width="254" height="56" border="0" alt="Agencia J. E. Handal - Industrial Sewing Equipment and Supplies" style="display:block;width:254px;height:56px;border:0;outline:none;text-decoration:none;">
    </a>
   </td>
   <td valign="middle" style="padding:0 0 0 16px;border-left:3px solid #E31E25;">
    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
     <tr><td colspan="2" style="font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:21px;font-weight:bold;color:#224A74;white-space:nowrap;">Jarvis Zúniga</td></tr>
     <tr><td colspan="2" style="padding:0 0 5px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;color:#224A74;white-space:nowrap;">Diseñador Gráfico</td></tr>
-    <tr><td width="18" valign="middle" style="padding:2px 8px 2px 0;"><a href="tel:+50426178899" target="_blank" style="text-decoration:none;border:0;"><img src="firma6-c-telefono.png" width="18" height="18" border="0" alt="Tel." style="display:block;width:18px;height:18px;border:0;"></a></td><td valign="middle" style="padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;"><a href="tel:+50426178899" target="_blank" style="color:#224A74;text-decoration:none;">+(504) 2617-8899</a></td></tr>
-    <tr><td width="18" valign="middle" style="padding:2px 8px 2px 0;"><a href="https://wa.me/50499049114" target="_blank" style="text-decoration:none;border:0;"><img src="firma6-c-whatsapp.png" width="18" height="18" border="0" alt="WhatsApp" style="display:block;width:18px;height:18px;border:0;"></a></td><td valign="middle" style="padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;"><a href="https://wa.me/50499049114" target="_blank" style="color:#224A74;text-decoration:none;">+(504) 9904-9114</a></td></tr>
-    <tr><td width="18" valign="middle" style="padding:2px 8px 2px 0;"><a href="https://agenciajehandal.com/" target="_blank" style="text-decoration:none;border:0;"><img src="firma6-c-web.png" width="18" height="18" border="0" alt="Web" style="display:block;width:18px;height:18px;border:0;"></a></td><td valign="middle" style="padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;"><a href="https://agenciajehandal.com/" target="_blank" style="color:#224A74;text-decoration:none;">www.agenciajehandal.com</a></td></tr>
-    <tr><td width="18" valign="middle" style="padding:2px 8px 2px 0;"><a href="https://www.google.com/maps/search/?api=1&query=Agencia+J.+E.+Handal+Km+2.6+Autopista+a+Puerto+Cortes+Honduras" target="_blank" style="text-decoration:none;border:0;"><img src="firma6-c-ubicacion.png" width="18" height="18" border="0" alt="Dir." style="display:block;width:18px;height:18px;border:0;"></a></td><td valign="middle" style="padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;"><a href="https://www.google.com/maps/search/?api=1&query=Agencia+J.+E.+Handal+Km+2.6+Autopista+a+Puerto+Cortes+Honduras" target="_blank" style="color:#224A74;text-decoration:none;">Km. 2.6 Autopista a Puerto Cortés, Honduras</a></td></tr>
+    <tr><td width="18" valign="middle" style="padding:2px 8px 2px 0;"><a href="tel:+50426178899" target="_blank" style="text-decoration:none;border:0;"><img src="https://firmacorreoageh.netlify.app/firma6-c-telefono.png" width="18" height="18" border="0" alt="Tel." style="display:block;width:18px;height:18px;border:0;"></a></td><td valign="middle" style="padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;"><a href="tel:+50426178899" target="_blank" style="color:#224A74;text-decoration:none;">+(504) 2617-8899</a></td></tr>
+    <tr><td width="18" valign="middle" style="padding:2px 8px 2px 0;"><a href="https://wa.me/50499049114" target="_blank" style="text-decoration:none;border:0;"><img src="https://firmacorreoageh.netlify.app/firma6-c-whatsapp.png" width="18" height="18" border="0" alt="WhatsApp" style="display:block;width:18px;height:18px;border:0;"></a></td><td valign="middle" style="padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;"><a href="https://wa.me/50499049114" target="_blank" style="color:#224A74;text-decoration:none;">+(504) 9904-9114</a></td></tr>
+    <tr><td width="18" valign="middle" style="padding:2px 8px 2px 0;"><a href="https://agenciajehandal.com/" target="_blank" style="text-decoration:none;border:0;"><img src="https://firmacorreoageh.netlify.app/firma6-c-web.png" width="18" height="18" border="0" alt="Web" style="display:block;width:18px;height:18px;border:0;"></a></td><td valign="middle" style="padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;"><a href="https://agenciajehandal.com/" target="_blank" style="color:#224A74;text-decoration:none;">www.agenciajehandal.com</a></td></tr>
+    <tr><td width="18" valign="middle" style="padding:2px 8px 2px 0;"><a href="https://www.google.com/maps/search/?api=1&query=Agencia+J.+E.+Handal+Km+2.6+Autopista+a+Puerto+Cortes+Honduras" target="_blank" style="text-decoration:none;border:0;"><img src="https://firmacorreoageh.netlify.app/firma6-c-ubicacion.png" width="18" height="18" border="0" alt="Dir." style="display:block;width:18px;height:18px;border:0;"></a></td><td valign="middle" style="padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;"><a href="https://www.google.com/maps/search/?api=1&query=Agencia+J.+E.+Handal+Km+2.6+Autopista+a+Puerto+Cortes+Honduras" target="_blank" style="color:#224A74;text-decoration:none;">Km. 2.6 Autopista a Puerto Cortés, Honduras</a></td></tr>
    </table>
   </td>
  </tr>
  <tr><td colspan="2" style="padding:12px 0 8px;">
   <table role="presentation" width="562" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:562px;">
    <tr>
-    <td align="left" valign="middle" style="padding:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="padding:0 7px 0 0;"><a href="https://www.facebook.com/agenciajehandal" target="_blank" title="Facebook" style="text-decoration:none;border:0;"><img src="firma6-facebook.png" width="28" height="28" border="0" alt="Facebook" style="display:block;width:28px;height:28px;border:0;"></a></td><td style="padding:0 7px 0 0;"><a href="https://www.instagram.com/agenciajehandal" target="_blank" title="Instagram" style="text-decoration:none;border:0;"><img src="firma6-instagram.png" width="28" height="28" border="0" alt="Instagram" style="display:block;width:28px;height:28px;border:0;"></a></td><td style="padding:0 7px 0 0;"><a href="https://www.linkedin.com/in/agencia-j-e-handal-21a96327b" target="_blank" title="LinkedIn" style="text-decoration:none;border:0;"><img src="firma6-linkedin.png" width="28" height="28" border="0" alt="LinkedIn" style="display:block;width:28px;height:28px;border:0;"></a></td></tr></table></td>
+    <td align="left" valign="middle" style="padding:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="padding:0 7px 0 0;"><a href="https://www.facebook.com/agenciajehandal" target="_blank" title="Facebook" style="text-decoration:none;border:0;"><img src="https://firmacorreoageh.netlify.app/firma6-facebook.png" width="28" height="28" border="0" alt="Facebook" style="display:block;width:28px;height:28px;border:0;"></a></td><td style="padding:0 7px 0 0;"><a href="https://www.instagram.com/agenciajehandal" target="_blank" title="Instagram" style="text-decoration:none;border:0;"><img src="https://firmacorreoageh.netlify.app/firma6-instagram.png" width="28" height="28" border="0" alt="Instagram" style="display:block;width:28px;height:28px;border:0;"></a></td><td style="padding:0 7px 0 0;"><a href="https://www.linkedin.com/in/agencia-j-e-handal-21a96327b" target="_blank" title="LinkedIn" style="text-decoration:none;border:0;"><img src="https://firmacorreoageh.netlify.app/firma6-linkedin.png" width="28" height="28" border="0" alt="LinkedIn" style="display:block;width:28px;height:28px;border:0;"></a></td></tr></table></td>
    </tr>
   </table>
  </td></tr>
- <tr><td colspan="2" style="padding:0;font-size:0;line-height:0;"><img src="firma6-linea.png" width="562" height="4" border="0" alt="" style="display:block;width:562px;height:4px;border:0;"></td></tr>
+ <tr><td colspan="2" style="padding:0;font-size:0;line-height:0;"><img src="https://firmacorreoageh.netlify.app/firma6-linea.png" width="562" height="4" border="0" alt="" style="display:block;width:562px;height:4px;border:0;"></td></tr>
  <tr><td colspan="2" style="padding:10px 0 0;">
   <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
    <tr>
-    <td valign="middle" style="padding:0 14px 0 0;"><a href="https://grupoatria.netlify.app/" target="_blank" title="Grupo ATRIA" style="text-decoration:none;border:0;"><img src="firma6-atria.png" width="98" height="33" border="0" alt="Grupo ATRIA" style="display:block;width:98px;height:33px;border:0;"></a></td>
-    <td valign="middle" style="padding:0 0 0 14px;border-left:1px solid #C9D3DF;"><a href="https://grupoatria.netlify.app/" target="_blank" title="Empresas de Grupo ATRIA" style="text-decoration:none;border:0;"><img src="firma6-grupo.gif" width="427" height="32" border="0" alt="Empresas de Grupo ATRIA" style="display:block;width:427px;height:32px;border:0;"></a></td>
+    <td valign="middle" style="padding:0 14px 0 0;"><a href="https://grupoatria.netlify.app/" target="_blank" title="Grupo ATRIA" style="text-decoration:none;border:0;"><img src="https://firmacorreoageh.netlify.app/firma6-atria.png" width="98" height="33" border="0" alt="Grupo ATRIA" style="display:block;width:98px;height:33px;border:0;"></a></td>
+    <td valign="middle" style="padding:0 0 0 14px;border-left:1px solid #C9D3DF;"><a href="https://grupoatria.netlify.app/" target="_blank" title="Empresas de Grupo ATRIA" style="text-decoration:none;border:0;"><img src="https://firmacorreoageh.netlify.app/firma6-grupo.gif" width="427" height="32" border="0" alt="Empresas de Grupo ATRIA" style="display:block;width:427px;height:32px;border:0;"></a></td>
    </tr>
   </table>
  </td></tr>
-</table>
-</div>
-<p class="nota">Firma 6 · igual que la 5, pero las empresas del grupo corren en carrusel junto a Grupo ATRIA, que queda fijo. El logo y los iconos enlazan a la web y a las redes. Las imágenes
-de esta página son las mismas que usa la firma de Outlook desde https://firmacorreoageh.netlify.app/</p>
+</table></div></div>
+  <div class="botones">
+    <button type="button" class="principal" data-accion="copiar" data-i="0">Copiar firma</button>
+    <button type="button" data-accion="texto" data-i="0">Copiar solo texto</button>
+    <button type="button" data-accion="outlook" data-i="0">Descargar para Outlook</button>
+  </div>
+</section>
+<p class="vacio">No hay ninguna firma con ese nombre.</p>
+</main>
+<div class="aviso" role="status" aria-live="polite"></div>
+<script type="application/json" id="datos">[{"html": "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;\">\n <tr>\n  <td valign=\"middle\" style=\"padding:0 16px 0 0;\">\n   <a href=\"https://agenciajehandal.com/\" target=\"_blank\" title=\"Visite Agencia J. E. Handal\" style=\"text-decoration:none;border:0;\">\n    <img src=\"https://firmacorreoageh.netlify.app/firma6-logo.gif\" width=\"254\" height=\"56\" border=\"0\" alt=\"Agencia J. E. Handal - Industrial Sewing Equipment and Supplies\" style=\"display:block;width:254px;height:56px;border:0;outline:none;text-decoration:none;\">\n   <\/a>\n  <\/td>\n  <td valign=\"middle\" style=\"padding:0 0 0 16px;border-left:3px solid #E31E25;\">\n   <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\">\n    <tr><td colspan=\"2\" style=\"font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:21px;font-weight:bold;color:#224A74;white-space:nowrap;\">Jarvis Zúniga<\/td><\/tr>\n    <tr><td colspan=\"2\" style=\"padding:0 0 5px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;color:#224A74;white-space:nowrap;\">Diseñador Gráfico<\/td><\/tr>\n    <tr><td width=\"18\" valign=\"middle\" style=\"padding:2px 8px 2px 0;\"><a href=\"tel:+50426178899\" target=\"_blank\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-c-telefono.png\" width=\"18\" height=\"18\" border=\"0\" alt=\"Tel.\" style=\"display:block;width:18px;height:18px;border:0;\"><\/a><\/td><td valign=\"middle\" style=\"padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;\"><a href=\"tel:+50426178899\" target=\"_blank\" style=\"color:#224A74;text-decoration:none;\">+(504) 2617-8899<\/a><\/td><\/tr>\n    <tr><td width=\"18\" valign=\"middle\" style=\"padding:2px 8px 2px 0;\"><a href=\"https://wa.me/50499049114\" target=\"_blank\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-c-whatsapp.png\" width=\"18\" height=\"18\" border=\"0\" alt=\"WhatsApp\" style=\"display:block;width:18px;height:18px;border:0;\"><\/a><\/td><td valign=\"middle\" style=\"padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;\"><a href=\"https://wa.me/50499049114\" target=\"_blank\" style=\"color:#224A74;text-decoration:none;\">+(504) 9904-9114<\/a><\/td><\/tr>\n    <tr><td width=\"18\" valign=\"middle\" style=\"padding:2px 8px 2px 0;\"><a href=\"https://agenciajehandal.com/\" target=\"_blank\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-c-web.png\" width=\"18\" height=\"18\" border=\"0\" alt=\"Web\" style=\"display:block;width:18px;height:18px;border:0;\"><\/a><\/td><td valign=\"middle\" style=\"padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;\"><a href=\"https://agenciajehandal.com/\" target=\"_blank\" style=\"color:#224A74;text-decoration:none;\">www.agenciajehandal.com<\/a><\/td><\/tr>\n    <tr><td width=\"18\" valign=\"middle\" style=\"padding:2px 8px 2px 0;\"><a href=\"https://www.google.com/maps/search/?api=1&query=Agencia+J.+E.+Handal+Km+2.6+Autopista+a+Puerto+Cortes+Honduras\" target=\"_blank\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-c-ubicacion.png\" width=\"18\" height=\"18\" border=\"0\" alt=\"Dir.\" style=\"display:block;width:18px;height:18px;border:0;\"><\/a><\/td><td valign=\"middle\" style=\"padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;\"><a href=\"https://www.google.com/maps/search/?api=1&query=Agencia+J.+E.+Handal+Km+2.6+Autopista+a+Puerto+Cortes+Honduras\" target=\"_blank\" style=\"color:#224A74;text-decoration:none;\">Km. 2.6 Autopista a Puerto Cortés, Honduras<\/a><\/td><\/tr>\n   <\/table>\n  <\/td>\n <\/tr>\n <tr><td colspan=\"2\" style=\"padding:12px 0 8px;\">\n  <table role=\"presentation\" width=\"562\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;width:562px;\">\n   <tr>\n    <td align=\"left\" valign=\"middle\" style=\"padding:0;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\"><tr><td style=\"padding:0 7px 0 0;\"><a href=\"https://www.facebook.com/agenciajehandal\" target=\"_blank\" title=\"Facebook\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-facebook.png\" width=\"28\" height=\"28\" border=\"0\" alt=\"Facebook\" style=\"display:block;width:28px;height:28px;border:0;\"><\/a><\/td><td style=\"padding:0 7px 0 0;\"><a href=\"https://www.instagram.com/agenciajehandal\" target=\"_blank\" title=\"Instagram\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-instagram.png\" width=\"28\" height=\"28\" border=\"0\" alt=\"Instagram\" style=\"display:block;width:28px;height:28px;border:0;\"><\/a><\/td><td style=\"padding:0 7px 0 0;\"><a href=\"https://www.linkedin.com/in/agencia-j-e-handal-21a96327b\" target=\"_blank\" title=\"LinkedIn\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-linkedin.png\" width=\"28\" height=\"28\" border=\"0\" alt=\"LinkedIn\" style=\"display:block;width:28px;height:28px;border:0;\"><\/a><\/td><\/tr><\/table><\/td>\n   <\/tr>\n  <\/table>\n <\/td><\/tr>\n <tr><td colspan=\"2\" style=\"padding:0;font-size:0;line-height:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-linea.png\" width=\"562\" height=\"4\" border=\"0\" alt=\"\" style=\"display:block;width:562px;height:4px;border:0;\"><\/td><\/tr>\n <tr><td colspan=\"2\" style=\"padding:10px 0 0;\">\n  <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\">\n   <tr>\n    <td valign=\"middle\" style=\"padding:0 14px 0 0;\"><a href=\"https://grupoatria.netlify.app/\" target=\"_blank\" title=\"Grupo ATRIA\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-atria.png\" width=\"98\" height=\"33\" border=\"0\" alt=\"Grupo ATRIA\" style=\"display:block;width:98px;height:33px;border:0;\"><\/a><\/td>\n    <td valign=\"middle\" style=\"padding:0 0 0 14px;border-left:1px solid #C9D3DF;\"><a href=\"https://grupoatria.netlify.app/\" target=\"_blank\" title=\"Empresas de Grupo ATRIA\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-grupo.gif\" width=\"427\" height=\"32\" border=\"0\" alt=\"Empresas de Grupo ATRIA\" style=\"display:block;width:427px;height:32px;border:0;\"><\/a><\/td>\n   <\/tr>\n  <\/table>\n <\/td><\/tr>\n<\/table>", "texto": "Jarvis Zúniga\nDiseñador Gráfico\n\nTel.: +(504) 2617-8899\nWhatsApp: +(504) 9904-9114\nwww.agenciajehandal.com\nKm. 2.6 Autopista a Puerto Cortés, Honduras\n\nAgencia J. E. Handal S.A. de C.V. · Grupo ATRIA", "outlook": "<html xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:w=\"urn:schemas-microsoft-com:office:word\">\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">\n<meta name=\"Generator\" content=\"Microsoft Word 15 (filtered medium)\">\n<style><!--\n p.MsoNormal, li.MsoNormal, div.MsoNormal {margin:0cm; font-size:11.0pt; font-family:\"Calibri\",sans-serif;}\n a:link, span.MsoHyperlink {color:#224A74; text-decoration:none;}\n--><\/style>\n<\/head>\n<body lang=\"ES\" link=\"#224A74\" vlink=\"#224A74\" style=\"margin:0;padding:0;\">\n<div class=\"MsoNormal\">\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;\">\n <tr>\n  <td valign=\"middle\" style=\"padding:0 16px 0 0;\">\n   <a href=\"https://agenciajehandal.com/\" target=\"_blank\" title=\"Visite Agencia J. E. Handal\" style=\"text-decoration:none;border:0;\">\n    <img src=\"https://firmacorreoageh.netlify.app/firma6-logo.gif\" width=\"254\" height=\"56\" border=\"0\" alt=\"Agencia J. E. Handal - Industrial Sewing Equipment and Supplies\" style=\"display:block;width:254px;height:56px;border:0;outline:none;text-decoration:none;\">\n   <\/a>\n  <\/td>\n  <td valign=\"middle\" style=\"padding:0 0 0 16px;border-left:3px solid #E31E25;\">\n   <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\">\n    <tr><td colspan=\"2\" style=\"font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:21px;font-weight:bold;color:#224A74;white-space:nowrap;\">Jarvis Zúniga<\/td><\/tr>\n    <tr><td colspan=\"2\" style=\"padding:0 0 5px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;color:#224A74;white-space:nowrap;\">Diseñador Gráfico<\/td><\/tr>\n    <tr><td width=\"18\" valign=\"middle\" style=\"padding:2px 8px 2px 0;\"><a href=\"tel:+50426178899\" target=\"_blank\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-c-telefono.png\" width=\"18\" height=\"18\" border=\"0\" alt=\"Tel.\" style=\"display:block;width:18px;height:18px;border:0;\"><\/a><\/td><td valign=\"middle\" style=\"padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;\"><a href=\"tel:+50426178899\" target=\"_blank\" style=\"color:#224A74;text-decoration:none;\">+(504) 2617-8899<\/a><\/td><\/tr>\n    <tr><td width=\"18\" valign=\"middle\" style=\"padding:2px 8px 2px 0;\"><a href=\"https://wa.me/50499049114\" target=\"_blank\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-c-whatsapp.png\" width=\"18\" height=\"18\" border=\"0\" alt=\"WhatsApp\" style=\"display:block;width:18px;height:18px;border:0;\"><\/a><\/td><td valign=\"middle\" style=\"padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;\"><a href=\"https://wa.me/50499049114\" target=\"_blank\" style=\"color:#224A74;text-decoration:none;\">+(504) 9904-9114<\/a><\/td><\/tr>\n    <tr><td width=\"18\" valign=\"middle\" style=\"padding:2px 8px 2px 0;\"><a href=\"https://agenciajehandal.com/\" target=\"_blank\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-c-web.png\" width=\"18\" height=\"18\" border=\"0\" alt=\"Web\" style=\"display:block;width:18px;height:18px;border:0;\"><\/a><\/td><td valign=\"middle\" style=\"padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;\"><a href=\"https://agenciajehandal.com/\" target=\"_blank\" style=\"color:#224A74;text-decoration:none;\">www.agenciajehandal.com<\/a><\/td><\/tr>\n    <tr><td width=\"18\" valign=\"middle\" style=\"padding:2px 8px 2px 0;\"><a href=\"https://www.google.com/maps/search/?api=1&query=Agencia+J.+E.+Handal+Km+2.6+Autopista+a+Puerto+Cortes+Honduras\" target=\"_blank\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-c-ubicacion.png\" width=\"18\" height=\"18\" border=\"0\" alt=\"Dir.\" style=\"display:block;width:18px;height:18px;border:0;\"><\/a><\/td><td valign=\"middle\" style=\"padding:2px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;mso-line-height-rule:exactly;color:#224A74;white-space:nowrap;\"><a href=\"https://www.google.com/maps/search/?api=1&query=Agencia+J.+E.+Handal+Km+2.6+Autopista+a+Puerto+Cortes+Honduras\" target=\"_blank\" style=\"color:#224A74;text-decoration:none;\">Km. 2.6 Autopista a Puerto Cortés, Honduras<\/a><\/td><\/tr>\n   <\/table>\n  <\/td>\n <\/tr>\n <tr><td colspan=\"2\" style=\"padding:12px 0 8px;\">\n  <table role=\"presentation\" width=\"562\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;width:562px;\">\n   <tr>\n    <td align=\"left\" valign=\"middle\" style=\"padding:0;\"><table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\"><tr><td style=\"padding:0 7px 0 0;\"><a href=\"https://www.facebook.com/agenciajehandal\" target=\"_blank\" title=\"Facebook\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-facebook.png\" width=\"28\" height=\"28\" border=\"0\" alt=\"Facebook\" style=\"display:block;width:28px;height:28px;border:0;\"><\/a><\/td><td style=\"padding:0 7px 0 0;\"><a href=\"https://www.instagram.com/agenciajehandal\" target=\"_blank\" title=\"Instagram\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-instagram.png\" width=\"28\" height=\"28\" border=\"0\" alt=\"Instagram\" style=\"display:block;width:28px;height:28px;border:0;\"><\/a><\/td><td style=\"padding:0 7px 0 0;\"><a href=\"https://www.linkedin.com/in/agencia-j-e-handal-21a96327b\" target=\"_blank\" title=\"LinkedIn\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-linkedin.png\" width=\"28\" height=\"28\" border=\"0\" alt=\"LinkedIn\" style=\"display:block;width:28px;height:28px;border:0;\"><\/a><\/td><\/tr><\/table><\/td>\n   <\/tr>\n  <\/table>\n <\/td><\/tr>\n <tr><td colspan=\"2\" style=\"padding:0;font-size:0;line-height:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-linea.png\" width=\"562\" height=\"4\" border=\"0\" alt=\"\" style=\"display:block;width:562px;height:4px;border:0;\"><\/td><\/tr>\n <tr><td colspan=\"2\" style=\"padding:10px 0 0;\">\n  <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\">\n   <tr>\n    <td valign=\"middle\" style=\"padding:0 14px 0 0;\"><a href=\"https://grupoatria.netlify.app/\" target=\"_blank\" title=\"Grupo ATRIA\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-atria.png\" width=\"98\" height=\"33\" border=\"0\" alt=\"Grupo ATRIA\" style=\"display:block;width:98px;height:33px;border:0;\"><\/a><\/td>\n    <td valign=\"middle\" style=\"padding:0 0 0 14px;border-left:1px solid #C9D3DF;\"><a href=\"https://grupoatria.netlify.app/\" target=\"_blank\" title=\"Empresas de Grupo ATRIA\" style=\"text-decoration:none;border:0;\"><img src=\"https://firmacorreoageh.netlify.app/firma6-grupo.gif\" width=\"427\" height=\"32\" border=\"0\" alt=\"Empresas de Grupo ATRIA\" style=\"display:block;width:427px;height:32px;border:0;\"><\/a><\/td>\n   <\/tr>\n  <\/table>\n <\/td><\/tr>\n<\/table>\n<\/div>\n<\/body>\n<\/html>\n", "archivo": "Firma AJEH - Jarvis Zuniga.htm"}]</script>
+<script>
+const datos = JSON.parse(document.getElementById('datos').textContent);
+const aviso = document.querySelector('.aviso');
+function avisar(t) { aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(avisar.t); avisar.t = setTimeout(() => aviso.classList.remove('ver'), 2600); }
+function copiarSeleccion(nodo) {
+  const r = document.createRange(); r.selectNodeContents(nodo);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  const ok = document.execCommand('copy'); s.removeAllRanges(); return ok;
+}
+async function copiarFirma(i) {
+  const d = datos[i];
+  try {
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([d.html], {type: 'text/html'}),
+        'text/plain': new Blob([d.texto], {type: 'text/plain'}) })]);
+      return true;
+    }
+  } catch (e) {}
+  return copiarSeleccion(document.getElementById('firma-' + i));
+}
+async function copiarTexto(i) {
+  try { await navigator.clipboard.writeText(datos[i].texto); return true; }
+  catch (e) { const t = document.createElement('textarea'); t.value = datos[i].texto; document.body.appendChild(t); t.select();
+    const ok = document.execCommand('copy'); t.remove(); return ok; }
+}
+function descargar(i) {
+  const d = datos[i];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([d.outlook], {type: 'text/html;charset=utf-8'}));
+  a.download = d.archivo; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-accion]'); if (!b) return;
+  const i = +b.dataset.i;
+  if (b.dataset.accion === 'copiar') avisar(await copiarFirma(i) ? 'Firma copiada: pégala en tu programa de correo' : 'No se pudo copiar: selecciónala y usa Ctrl + C');
+  if (b.dataset.accion === 'texto') avisar(await copiarTexto(i) ? 'Texto de la firma copiado' : 'No se pudo copiar el texto');
+  if (b.dataset.accion === 'outlook') { descargar(i); avisar('Descargado: sigue los pasos de «Outlook clásico»'); }
+});
+const buscar = document.querySelector('.buscar');
+buscar.addEventListener('input', () => {
+  const q = buscar.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  let n = 0;
+  document.querySelectorAll('.tarjeta').forEach(t => {
+    const ok = t.dataset.buscar.normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q);
+    t.hidden = !ok; n += ok;
+  });
+  document.querySelector('.vacio').style.display = n ? 'none' : 'block';
+});
+</script>
 </body>
 </html>
