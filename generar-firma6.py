@@ -649,39 +649,18 @@ def pagina_firmas():
 <main>
 <details>
   <summary>Cómo poner la firma en cada programa</summary>
-  <h3>Outlook clásico (Windows)</h3>
+  <h3>En la computadora (Outlook)</h3>
   <ol>
     <li>Pulsa <b>Descargar para Outlook</b> en tu firma.</li>
     <li>Pulsa <code>Windows + R</code>, escribe <code>%APPDATA%\\Microsoft\\Signatures</code> y pulsa Enter.</li>
     <li>Mueve ahí el archivo descargado y reinicia Outlook.</li>
     <li>En <b>Archivo › Opciones › Correo › Firmas</b>, elige tu firma para mensajes nuevos y para respuestas.</li>
   </ol>
-  <h3>Outlook nuevo y Outlook en la web</h3>
+  <h3>En el celular</h3>
   <ol>
-    <li>Pulsa <b>Copiar firma</b>.</li>
-    <li>Ve a <b>Configuración › Cuentas › Firmas</b>, crea una nueva y pega con <code>Ctrl + V</code>.</li>
-    <li>Guárdala y elígela para mensajes nuevos y respuestas.</li>
-  </ol>
-  <h3>Gmail (en la computadora)</h3>
-  <ol>
-    <li>Pulsa <b>Copiar firma</b>.</li>
-    <li>En Gmail: <b>Configuración › Ver todos los ajustes › General › Firma › Crear</b> y pega.</li>
-    <li>Baja hasta el final y pulsa <b>Guardar cambios</b>.</li>
-  </ol>
-  <h3>Correo web de iPage</h3>
-  <ol>
-    <li>Pulsa <b>Copiar firma</b>.</li>
-    <li>En la configuración de tu cuenta, busca <b>Firma</b>, activa el editor con formato (HTML) y pega.</li>
-  </ol>
-  <h3>iPhone (app Mail)</h3>
-  <ol>
-    <li>Abre esta página en el iPhone y pulsa <b>Copiar firma</b>.</li>
-    <li>Ve a <b>Ajustes › Apps › Mail › Firma</b> y pega.</li>
-  </ol>
-  <h3>Android (Gmail u Outlook)</h3>
-  <ol>
-    <li>Estas apps solo aceptan texto: pulsa <b>Copiar solo texto</b>.</li>
-    <li>En la app: <b>Configuración › tu cuenta › Firma</b> y pega.</li>
+    <li>Abre esta página en el celular y busca tu nombre.</li>
+    <li><b>iPhone:</b> pulsa <b>Copiar firma</b>, ve a <b>Ajustes › Apps › Mail › Firma</b> y pega.</li>
+    <li><b>Android:</b> pulsa <b>Copiar solo texto</b>, abre tu app de correo, ve a <b>Configuración › tu cuenta › Firma</b> y pega.</li>
   </ol>
 </details>
 <input class="buscar" type="search" placeholder="Buscar por nombre o cargo…" aria-label="Buscar por nombre o cargo">
