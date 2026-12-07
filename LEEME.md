@@ -102,8 +102,9 @@ programa están en la propia página. La vista de una sola firma pasó a
 `vista-previa.html`.
 
 Para agregar o cambiar a alguien: editar `empleados.csv` (columnas
-`nombre,cargo,telefono,whatsapp`; teléfono y WhatsApp aceptan `2617-8899` o
-`+(504) 2617-8899`, y una celda vacía quita esa fila de la firma), correr
+`nombre,cargo,telefono,whatsapp,correo,direccion`; teléfono y WhatsApp
+aceptan `2617-8899` o `+(504) 2617-8899`; una celda vacía quita esa fila de la
+firma; sin `direccion` se usa la de la agencia), correr
 `python generar-firma6.py` y subir a GitHub. El CSV no se sirve en el sitio
 (`_redirects`).
 

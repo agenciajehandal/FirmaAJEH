@@ -279,7 +279,7 @@ CAJAS_AI = {
     'linkedin': (585, 531, 714, 661),
 }
 REDES = ['facebook', 'instagram', 'linkedin']                 # fila de redes
-CONTACTO = ['telefono', 'whatsapp', 'web', 'ubicacion']      # junto a cada dato
+CONTACTO = ['telefono', 'whatsapp', 'web', 'correo', 'ubicacion']   # junto a cada dato
 LADO_RED = 64        # 2x -> 28 px en el HTML
 LADO_CONTACTO = 36   # 2x -> 18 px en el HTML
 
@@ -415,7 +415,8 @@ def firma_html(base, p=None):
     {fila('telefono', 'Tel.', p['tel'][0], p['tel'][1]) if p.get('tel') else ''}
     {fila('whatsapp', 'WhatsApp', p['whatsapp'][0], p['whatsapp'][1]) if p.get('whatsapp') else ''}
     {fila('web', 'Web', 'www.agenciajehandal.com', WEB)}
-    {fila('ubicacion', 'Dir.', DIRECCION[0], DIRECCION[1])}
+    {fila('correo', 'Correo', p['correo'], 'mailto:' + p['correo']) if p.get('correo') else ''}
+    {fila('ubicacion', 'Dir.', *(p.get('direccion') or DIRECCION))}
    </table>
   </td>
  </tr>
@@ -550,6 +551,13 @@ def leer_empleados():
             p['tel'] = (t[0], 'tel:+' + t[1]) if t else None
             w = _telefono(f.get('whatsapp', ''))
             p['whatsapp'] = (w[0], 'https://wa.me/' + w[1]) if w else None
+            # opcionales: correo (fila con icono) y direccion propia
+            p['correo'] = html.escape(f.get('correo', ''))
+            if f.get('direccion'):
+                from urllib.parse import quote_plus
+                p['direccion'] = (html.escape(f['direccion']),
+                                  'https://www.google.com/maps/search/?api=1&query='
+                                  + quote_plus(f['direccion']))
             gente.append(p)
     return gente
 
@@ -560,7 +568,10 @@ def texto_plano(p):
         lineas.append('Tel.: ' + p['tel'][0])
     if p.get('whatsapp'):
         lineas.append('WhatsApp: ' + p['whatsapp'][0])
-    lineas += ['www.agenciajehandal.com', DIRECCION[0], '',
+    lineas.append('www.agenciajehandal.com')
+    if p.get('correo'):
+        lineas.append(html.unescape(p['correo']))
+    lineas += [html.unescape((p.get('direccion') or DIRECCION)[0]), '',
                'Agencia J. E. Handal S.A. de C.V. · Grupo ATRIA']
     return '\n'.join(lineas)
 
