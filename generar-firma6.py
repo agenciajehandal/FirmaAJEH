@@ -1,0 +1,541 @@
+# -*- coding: utf-8 -*-
+"""
+Genera los assets de la Firma 6 (la 5 con la tira de empresas en movimiento): firma en texto vivo (como la de Focus Garment
+Tech que propuso lferrera) con el logo animado de Agencia J. E. Handal.
+
+    python generar-firma6.py
+
+Salidas (todas a 2x para pantallas retina; el HTML las muestra a la mitad):
+    firma6-logo.gif        logo de la agencia: un destello lo recorre y luego
+                           «respira» (crece un 3 % y vuelve). Enlaza a la web.
+    firma6-atria.png       logo de Grupo ATRIA, estatico, a la izquierda de la tira
+    firma6-grupo.gif       las empresas del grupo corriendo en bucle a la derecha
+                           de ATRIA (que queda quieto); enlaza al sitio del grupo
+    firma6-facebook.png    \
+    firma6-instagram.png    |  iconos de redes, 64x64 -> se muestran a 28x28
+    firma6-linkedin.png    /
+    firma6-c-telefono.png  \
+    firma6-c-whatsapp.png   |  iconos junto a cada dato, 36x36 -> 18x18
+    firma6-c-web.png        |
+    firma6-c-ubicacion.png /
+    Todos los iconos salen de _fuentes/Iconos AGJEH.ai (los oficiales).
+    firma6-linea.png       franja roja y azul de cierre
+
+El primer frame del GIF es el logo completo y se sostiene 2,2 s: Outlook
+clasico de escritorio solo pinta el primer frame, asi que ahi se ve el logo
+quieto y entero, nunca vacio.
+"""
+import hashlib
+import math
+import os
+
+from PIL import Image, ImageChops, ImageDraw
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+WORDMARK = os.path.join(AQUI, '_fuentes', 'jehandal-2400.png')
+
+AZUL = (0x24, 0x63, 0xA0)
+ROJO = (0xE3, 0x1E, 0x25)
+BLANCO = (255, 255, 255)
+SS = 4  # supermuestreo para bordes suaves
+
+
+
+
+# --- Logo animado: Agencia J. E. Handal con destello ---------------------------
+# Solo el logo de la agencia: un destello diagonal lo recorre y, al terminar,
+# el logo «respira» (crece un 3 % y vuelve, con aceleracion suave) y descansa.
+# El logo de Grupo ATRIA va aparte, estatico, bajo la franja junto a sus empresas.
+ALTO_WM = 100            # alto del logo en el GIF (2x)
+RESPIRO = 0.03          # cuanto crece al respirar
+# el margen deja sitio para que el logo crezca sin salirse del lienzo
+MARGEN_X, MARGEN_Y = 10, 6
+FPS_MS = 40              # 25 fps
+PAUSA_INICIO = 2200      # como el ejemplo: el logo quieto antes de moverse
+PAUSA_FINAL = 2400
+N_BRILLO = 22
+N_RESPIRO = 16           # 16 x 80 ms = 1,3 s: una inspiracion y una espiracion
+MS_RESPIRO = 80          # el cambio por cuadro es de ~1 px: 12,5 fps basta
+
+
+def wordmark(alto):
+    w = Image.open(WORDMARK).convert('RGBA')
+    w = w.crop(w.getbbox())
+    return w.resize((round(w.width * alto / w.height), alto), Image.LANCZOS)
+
+
+def cuadro(wm_hi, brillo, escala=1.0):
+    """brillo: posicion del destello de 0 a 1, o None sin destello.
+    escala: tamano del logo (1 = reposo). Se escala desde un original a 3x
+    para que cada cuadro de la respiracion salga nitido."""
+    ancho = round(wm_hi.width * ALTO_WM / wm_hi.height) + 2 * MARGEN_X
+    ancho += ancho % 2
+    alto = ALTO_WM + 2 * MARGEN_Y
+    alto += alto % 2
+    h = ALTO_WM * escala
+    wm = wm_hi.resize((round(wm_hi.width * h / wm_hi.height), round(h)), Image.LANCZOS)
+    c = Image.new('RGBA', (ancho, alto), BLANCO + (255,))
+    texto = wm.copy()
+    if brillo is not None:
+        banda = Image.new('L', wm.size, 0)
+        d = ImageDraw.Draw(banda)
+        cx = brillo * (wm.width + 160) - 80
+        for i in range(-40, 41):
+            v = int(235 * (1 - abs(i) / 40.0) ** 1.6)
+            x = cx + i
+            d.line([(x + 30, 0), (x - 30, wm.height)], fill=v, width=1)
+        banda = ImageChops.multiply(banda, wm.getchannel('A'))
+        claro = Image.new('RGBA', wm.size, BLANCO + (0,))
+        claro.putalpha(banda)
+        texto.alpha_composite(claro)
+    c.alpha_composite(texto, ((ancho - wm.width) // 2, (alto - wm.height) // 2))
+    return c.convert('RGB')
+
+
+def ease(t):
+    return 0.5 - 0.5 * math.cos(math.pi * t)
+
+
+def logo_gif(ruta):
+    wm = wordmark(ALTO_WM * 3)
+    cuadros, tiempos = [cuadro(wm, None)], [PAUSA_INICIO]
+    for i in range(N_BRILLO + 1):
+        cuadros.append(cuadro(wm, ease(i / N_BRILLO))); tiempos.append(FPS_MS)
+    for i in range(1, N_RESPIRO):
+        k = 0.5 - 0.5 * math.cos(2 * math.pi * i / N_RESPIRO)   # 0 -> 1 -> 0
+        cuadros.append(cuadro(wm, None, 1 + RESPIRO * k)); tiempos.append(MS_RESPIRO)
+    cuadros.append(cuadro(wm, None)); tiempos.append(PAUSA_FINAL)
+
+    # una sola paleta para todo el GIF: colores planos + antialiasing
+    muestra = Image.new('RGB', (cuadros[0].width, cuadros[0].height * 3))
+    muestra.paste(cuadros[0], (0, 0))
+    muestra.paste(cuadros[1 + N_BRILLO // 2], (0, cuadros[0].height))
+    muestra.paste(cuadros[N_BRILLO + 1 + N_RESPIRO // 2], (0, cuadros[0].height * 2))
+    pal = muestra.quantize(colors=64, method=Image.MEDIANCUT, dither=Image.NONE)
+    q = [f.quantize(palette=pal, dither=Image.NONE) for f in cuadros]
+    # quantize() con paleta busca el color con precision reducida y manda el
+    # blanco del fondo a un casi-blanco (252): se veia un recuadro gris claro
+    # detras del logo. La entrada que ocupa el fondo pasa a blanco puro.
+    paleta = q[0].getpalette()
+    i = q[0].getpixel((0, 0))
+    paleta[i * 3:i * 3 + 3] = [255, 255, 255]
+    for f in q:
+        f.putpalette(paleta)
+    q[0].save(ruta, save_all=True, append_images=q[1:], duration=tiempos,
+              loop=0, optimize=True, disposal=1)
+    return cuadros[0].size, len(q)
+
+
+# --- Logo de Grupo ATRIA (estatico, junto a sus empresas) ---------------------
+# Sin texto de «miembro de»: puesto en la misma fila que las redes de la
+# agencia, deja implicito que pertenece al grupo.
+ATRIA = os.path.join(AQUI, '_fuentes', 'grupo-atria.webp')
+ALTO_ATRIA = 60          # 2x -> 30 px, casi el alto de los iconos de redes
+
+
+def atria_png(ruta):
+    im = Image.open(ATRIA).convert('RGBA')
+    im = im.crop(im.getchannel('A').getbbox())
+    im = im.resize((round(im.width * ALTO_ATRIA / im.height), ALTO_ATRIA), Image.LANCZOS)
+    # margen transparente: Outlook, al escalar la imagen (pantallas al 125 %,
+    # 150 %...), se come la ultima fila de pixeles, y el logo apoya en el
+    # borde inferior; sin aire se veia cortado por abajo
+    c = Image.new('RGBA', (ATRIA_W * 2, ATRIA_H * 2), (0, 0, 0, 0))
+    c.alpha_composite(im, ((c.width - im.width) // 2, (c.height - im.height) // 2))
+    c.save(ruta, optimize=True)
+    return c.size
+
+
+# --- Tira de empresas de Grupo ATRIA -------------------------------------------
+# Debajo de la franja de cierre: las empresas hermanas, como miembros del grupo.
+# Los originales (_fuentes/grupo/*.jpg) son JPG con fondo blanco; se recorta el
+# blanco sobrante. Las proporciones van de 1,95 (Montecarlo) a 4,8 (NovaLace),
+# asi que se igualan por AREA y no por alto: a igual alto, NovaLace saldria
+# enorme y Montecarlo diminuto.
+# 'jehandal' es el logo de la propia agencia (el PNG transparente de _fuentes);
+# el resto, los JPG de _fuentes/grupo/.
+EMPRESAS = ['jehandal', 'quimicas-handal', 'montecarlo', 'novalace', 'dicentro', 'indemosa']
+AREA_LOGO = 3600         # px2 a 2x por logo: deja ~16 px en pantalla entre logos
+ALTO_MAX_LOGO = 60
+ALTO_TIRA = 64           # 2x -> 32 px
+
+
+NOMBRES_EMPRESAS = {
+    'jehandal': 'Agencia J. E. Handal', 'quimicas-handal': 'Quimicas Handal',
+    'montecarlo': 'Montecarlo', 'novalace': 'NovaLace', 'dicentro': 'Dicentro',
+    'indemosa': 'Indemosa',
+}
+# La tira corre de derecha a izquierda en bucle, como una cinta continua y sin
+# pausas (CONTINUO). Un solo GIF, enlazado entero al sitio de Grupo ATRIA (un
+# GIF no admite un enlace por logo). Grupo ATRIA queda quieto.
+# Peso: en una cinta que no para cambian todos los pixeles en cada cuadro.
+# Medido a 2x y 32 colores: 1 px de pantalla cada 40 ms = 2,8 MB; 2 px cada
+# 40 ms (50 px/s, 25 fps) = 1,4 MB, que es lo elegido. Con CONTINUO = False
+# vuelve el carrusel que avanza un logo y descansa (~600 KB).
+# El ciclo mide lo mismo que la ventana visible (+2 px), asi que el PRIMER
+# cuadro muestra los seis logos enteros, en fila, como la Firma 5: es el que
+# pinta Outlook clasico de escritorio, que no anima los GIF.
+N_DESLIZA = 14           # cuadros de cada avance (14 x 30 ms = 0,42 s, ~33 fps)
+MS_DESLIZA = 30
+MS_PAUSA = 1800          # descanso entre avances
+CONTINUO = True          # cinta sin pausas: avanza PASO px cada MS_PASO ms
+PASO = 4                 # px a 2x por cuadro (2 px en pantalla)
+MS_PASO = 40             # 25 fps -> 50 px/s en pantalla, ciclo de 8,6 s
+COLORES_TIRA = 32       # con 48 se ve igual y pesa un 10 % mas
+FUNDIDO = 14             # px a 2x en cada borde: los logos entran y salen suaves
+
+
+def logos_grupo():
+    logos = []
+    for n in EMPRESAS:
+        if n == 'jehandal':
+            png = Image.open(WORDMARK).convert('RGBA')
+            im = Image.new('RGB', png.size, BLANCO)
+            im.paste(png, (0, 0), png)
+        else:
+            im = Image.open(os.path.join(AQUI, '_fuentes', 'grupo', n + '.jpg')).convert('RGB')
+        oscuro = ImageChops.invert(im.convert('L')).point(lambda v: 255 if v > 20 else 0)
+        im = im.crop(oscuro.getbbox())
+        r = im.width / im.height
+        h = min(ALTO_MAX_LOGO, (AREA_LOGO / r) ** 0.5)
+        logos.append(im.resize((round(h * r), round(h)), Image.LANCZOS))
+    return logos
+
+
+def tira_grupo_gif(ruta, ancho):
+    logos = logos_grupo()
+    ciclo = ancho + 2
+    hueco = (ciclo - sum(l.width for l in logos)) / len(logos)
+    # cinta de dos ciclos: la ventana se desliza sobre ella
+    cinta = Image.new('RGB', (ciclo * 2, ALTO_TIRA), BLANCO)
+    x = hueco / 2
+    paradas = []
+    for vuelta in range(2):
+        for l in logos:
+            if vuelta == 0:
+                paradas.append(round(x - hueco / 2))
+            cinta.paste(l, (round(x), (ALTO_TIRA - l.height) // 2))
+            x += l.width + hueco
+    paradas.append(ciclo)
+    casi = ImageChops.darker(ImageChops.darker(*cinta.split()[:2]), cinta.split()[2])
+    cinta.paste(BLANCO, mask=casi.point(lambda v: 255 if v >= 246 else 0))
+
+    # fundido a blanco en los bordes de la ventana
+    mascara = Image.new('L', (ancho, ALTO_TIRA), 0)
+    d = ImageDraw.Draw(mascara)
+    for i in range(FUNDIDO):
+        v = int(255 * (1 - (i + 0.5) / FUNDIDO) ** 1.5)
+        d.line([(i, 0), (i, ALTO_TIRA)], fill=v)
+        d.line([(ancho - 1 - i, 0), (ancho - 1 - i, ALTO_TIRA)], fill=v)
+    blanco = Image.new('RGB', (ancho, ALTO_TIRA), BLANCO)
+
+    def ventana(off):
+        f = cinta.crop((off, 0, off + ancho, ALTO_TIRA))
+        f.paste(blanco, mask=mascara)
+        return f
+
+    cuadros, tiempos = [], []
+    if CONTINUO:
+        for off in range(0, ciclo, PASO):
+            cuadros.append(ventana(off)); tiempos.append(MS_PASO)
+        paradas = []
+    for a, b in zip(paradas, paradas[1:]):
+        cuadros.append(ventana(a)); tiempos.append(MS_PAUSA)
+        for k in range(1, N_DESLIZA):
+            cuadros.append(ventana(round(a + (b - a) * ease(k / N_DESLIZA))))
+            tiempos.append(MS_DESLIZA)
+
+    pal = cinta.quantize(colors=COLORES_TIRA, method=Image.MEDIANCUT, dither=Image.NONE)
+    q = [f.quantize(palette=pal, dither=Image.NONE) for f in cuadros]
+    paleta = q[0].getpalette()
+    i = q[0].getpixel((ancho // 2, 0))     # fila de arriba: fondo
+    paleta[i * 3:i * 3 + 3] = [255, 255, 255]
+    for f in q:
+        f.putpalette(paleta)
+    q[0].save(ruta, save_all=True, append_images=q[1:], duration=tiempos,
+              loop=0, optimize=True, disposal=1)
+    return (ancho, ALTO_TIRA), len(q), sum(tiempos)
+
+
+
+# --- Iconos (los oficiales de la agencia) ------------------------------------
+# Salen del Illustrator «Iconos AGJEH.ai» (Dropbox de la agencia > Iconos),
+# copiado en _fuentes/. Un .ai moderno es un PDF por dentro: se recorta cada
+# icono con PyMuPDF, a alta resolucion y con fondo transparente. Asi los
+# huecos (la «f», la camara, el «in») dejan ver el fondo del correo.
+ICONOS_AI = os.path.join(AQUI, '_fuentes', 'Iconos AGJEH.ai')
+
+# Cajas en puntos del artboard de 1080x1080, con margen; el recorte fino lo
+# hace el canal alfa.
+CAJAS_AI = {
+    'telefono': (140, 288, 261, 421),
+    'correo': (279, 288, 419, 421),
+    'web': (469, 288, 583, 421),
+    'whatsapp': (608, 288, 737, 421),
+    'ubicacion': (758, 288, 859, 421),
+    'facebook': (313, 531, 441, 661),
+    'instagram': (452, 531, 580, 661),
+    'linkedin': (585, 531, 714, 661),
+}
+REDES = ['facebook', 'instagram', 'linkedin']                 # fila de redes
+CONTACTO = ['telefono', 'whatsapp', 'web', 'ubicacion']      # junto a cada dato
+LADO_RED = 64        # 2x -> 28 px en el HTML
+LADO_CONTACTO = 36   # 2x -> 18 px en el HTML
+
+
+def icono_ai(nombre):
+    import pymupdf
+    doc = pymupdf.open(ICONOS_AI)
+    pm = doc[0].get_pixmap(clip=pymupdf.Rect(*CAJAS_AI[nombre]),
+                           matrix=pymupdf.Matrix(12, 12), alpha=True)
+    im = Image.frombytes('RGBA', (pm.width, pm.height), pm.samples)
+    return im.crop(im.getchannel('A').getbbox())
+
+
+def cuadrado(im, lado, aire=0.0):
+    """Encaja el icono centrado en un cuadrado transparente de `lado` px."""
+    util = lado * (1 - 2 * aire)
+    f = util / max(im.size)
+    im = im.resize((max(1, round(im.width * f)), max(1, round(im.height * f))),
+                   Image.LANCZOS)
+    c = Image.new('RGBA', (lado, lado), (0, 0, 0, 0))
+    c.alpha_composite(im, ((lado - im.width) // 2, (lado - im.height) // 2))
+    return c
+
+
+
+# --- Linea de cierre ---------------------------------------------------------
+def linea(ruta):
+    # Sin texto: el lema ya va dentro del logo. Solo la franja roja + azul de
+    # la marca, que cierra la firma como la barra del ejemplo.
+    ancho, alto = 960, 8  # 2x -> 480 x 4
+    n = SS
+    im = Image.new('RGB', (ancho * n, alto * n), BLANCO)
+    d = ImageDraw.Draw(im)
+    y0, y1 = 2 * n, 6 * n
+    d.rectangle([0, y0, 150 * n, y1], fill=ROJO)
+    d.rectangle([156 * n, y0, ancho * n, y1], fill=AZUL)
+    im = im.resize((ancho, alto), Image.LANCZOS)
+    im.quantize(colors=64, method=Image.MEDIANCUT, dither=Image.NONE).save(ruta, optimize=True)
+    return im.size
+
+
+# --- HTML de la firma --------------------------------------------------------
+# Una sola plantilla para la firma de Outlook (imagenes remotas en Netlify) y
+# para la vista previa local (imagenes relativas). El texto va VIVO, como en el
+# ejemplo de Focus: se puede seleccionar, los telefonos se marcan desde el
+# movil y no depende de que el cliente descargue imagenes.
+SITIO = 'https://firma6.netlify.app/'   # cambiar aqui si Netlify da otro nombre
+WEB = 'https://agenciajehandal.com/'
+
+PERSONA = {
+    'nombre': 'Jarvis Zúniga',
+    'cargo': 'Diseñador Gráfico',
+    'tel': ('+(504) 2617-8899', 'tel:+50426178899'),
+    'whatsapp': ('+(504) 9904-9114', 'https://wa.me/50499049114'),
+}
+DIRECCION = ('Km. 2.6 Autopista a Puerto Cortés, Honduras',
+             'https://www.google.com/maps/search/?api=1&query='
+             'Agencia+J.+E.+Handal+Km+2.6+Autopista+a+Puerto+Cortes+Honduras')
+ENLACES_REDES = [
+    ('facebook', 'https://www.facebook.com/agenciajehandal', 'Facebook'),
+    ('instagram', 'https://www.instagram.com/agenciajehandal', 'Instagram'),
+    ('linkedin', 'https://www.linkedin.com/in/agencia-j-e-handal-21a96327b', 'LinkedIn'),
+]
+LOGO_W, LOGO_H = 0, 0      # los fija el principal con el tamano real del GIF
+ATRIA_W, ATRIA_H = 98, 33   # 189x60 del logo + margen, a 2x
+# Sitio de Grupo ATRIA: destino del logo del grupo y de sus empresas.
+GRUPO_ATRIA_URL = 'https://grupoatria.netlify.app/'
+
+ANCHO_TOTAL = 562
+# ATRIA + 14 + separador de 1 + 14, y 8 px de holgura: con la suma exacta
+# Outlook (motor de Word) recortaba el final del ultimo logo.
+ANCHO_TIRA = ANCHO_TOTAL - ATRIA_W - 29 - 8
+AZ, RJ = '#2463A0', '#E31E25'
+# Todo el texto va en el azul marino de los iconos oficiales (Iconos AGJEH.ai,
+# medido: RGB 34,74,116), para que texto e iconos sean un solo color.
+TEXTO = '#224A74'
+FUENTE = "Arial,Helvetica,sans-serif"
+
+
+def firma_html(base):
+    p = PERSONA
+
+    def fila(icono, alt, texto, href):
+        # icono oficial en su celda (Outlook no alinea bien una imagen dentro
+        # de una linea de texto) y el dato con su enlace en la de al lado
+        return ('<tr><td width="18" valign="middle" style="padding:2px 8px 2px 0;'
+                '"><a href="%s" target="_blank" '
+                'style="text-decoration:none;border:0;"><img src="%sfirma6-c-%s.png" '
+                'width="18" height="18" border="0" alt="%s" style="display:block;'
+                'width:18px;height:18px;border:0;"></a></td>'
+                '<td valign="middle" style="padding:2px 0;font-family:%s;font-size:12px;'
+                'line-height:18px;mso-line-height-rule:exactly;color:%s;white-space:nowrap;"><a href="%s" target="_blank" '
+                'style="color:%s;text-decoration:none;">%s</a></td></tr>'
+                % (href, base, icono, alt, FUENTE, TEXTO, href, TEXTO, texto))
+
+    # cada icono en su celda: el espacio entre iconos con padding, que Outlook
+    # respeta (los margin y los &nbsp; en celdas font-size:0 no).
+    redes = ('<table role="presentation" cellpadding="0" cellspacing="0" border="0" '
+             'style="border-collapse:collapse;"><tr>' + ''.join(
+        '<td style="padding:0 7px 0 0;"><a href="%s" target="_blank" title="%s" '
+        'style="text-decoration:none;border:0;">'
+        '<img src="%sfirma6-%s.png" width="28" height="28" border="0" alt="%s" '
+        'style="display:block;width:28px;height:28px;border:0;"></a></td>'
+        % (url, alt, base, n, alt) for n, url, alt in ENLACES_REDES) + '</tr></table>')
+
+    # Grupo ATRIA a la izquierda de sus empresas, sin rotulo: deja implicito que la
+    # agencia es miembro del grupo.
+    atria = ('<img src="%sfirma6-atria.png" width="%d" height="%d" border="0" '
+             'alt="Grupo ATRIA" style="display:block;width:%dpx;height:%dpx;border:0;">'
+             % (base, ATRIA_W, ATRIA_H, ATRIA_W, ATRIA_H))
+    if GRUPO_ATRIA_URL:
+        atria = ('<a href="%s" target="_blank" title="Grupo ATRIA" '
+                 'style="text-decoration:none;border:0;">%s</a>' % (GRUPO_ATRIA_URL, atria))
+
+    # Empresas del grupo: un GIF que corre en bucle, enlazado al sitio del grupo
+    empresas = ('<a href="%s" target="_blank" title="Empresas de Grupo ATRIA" '
+                'style="text-decoration:none;border:0;"><img src="%sfirma6-grupo.gif" '
+                'width="%d" height="%d" border="0" alt="Empresas de Grupo ATRIA" '
+                'style="display:block;width:%dpx;height:%dpx;border:0;"></a>'
+                % (GRUPO_ATRIA_URL, base, ANCHO_TIRA, ALTO_TIRA // 2, ANCHO_TIRA, ALTO_TIRA // 2))
+
+    return f'''<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+ <tr>
+  <td valign="middle" style="padding:0 16px 0 0;">
+   <a href="{WEB}" target="_blank" title="Visite Agencia J. E. Handal" style="text-decoration:none;border:0;">
+    <img src="{base}firma6-logo.gif" width="{LOGO_W}" height="{LOGO_H}" border="0" alt="Agencia J. E. Handal - Industrial Sewing Equipment and Supplies" style="display:block;width:{LOGO_W}px;height:{LOGO_H}px;border:0;outline:none;text-decoration:none;">
+   </a>
+  </td>
+  <td valign="middle" style="padding:0 0 0 16px;border-left:3px solid {RJ};">
+   <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+    <tr><td colspan="2" style="font-family:{FUENTE};font-size:17px;line-height:21px;font-weight:bold;color:{TEXTO};white-space:nowrap;">{p['nombre']}</td></tr>
+    <tr><td colspan="2" style="padding:0 0 5px;font-family:{FUENTE};font-size:12px;line-height:16px;color:{TEXTO};white-space:nowrap;">{p['cargo']}</td></tr>
+    {fila('telefono', 'Tel.', p['tel'][0], p['tel'][1])}
+    {fila('whatsapp', 'WhatsApp', p['whatsapp'][0], p['whatsapp'][1])}
+    {fila('web', 'Web', 'www.agenciajehandal.com', WEB)}
+    {fila('ubicacion', 'Dir.', DIRECCION[0], DIRECCION[1])}
+   </table>
+  </td>
+ </tr>
+ <tr><td colspan="2" style="padding:12px 0 8px;">
+  <table role="presentation" width="{ANCHO_TOTAL}" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:{ANCHO_TOTAL}px;">
+   <tr>
+    <td align="left" valign="middle" style="padding:0;">{redes}</td>
+   </tr>
+  </table>
+ </td></tr>
+ <tr><td colspan="2" style="padding:0;font-size:0;line-height:0;"><img src="{base}firma6-linea.png" width="{ANCHO_TOTAL}" height="4" border="0" alt="" style="display:block;width:{ANCHO_TOTAL}px;height:4px;border:0;"></td></tr>
+ <tr><td colspan="2" style="padding:10px 0 0;">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+   <tr>
+    <td valign="middle" style="padding:0 14px 0 0;">{atria}</td>
+    <td valign="middle" style="padding:0 0 0 14px;border-left:1px solid #C9D3DF;">{empresas}</td>
+   </tr>
+  </table>
+ </td></tr>
+</table>'''
+
+
+def outlook(base, nombre='Firma6.htm'):
+    # Dos variantes:
+    #   Firma6.htm        imagenes remotas en Netlify (la definitiva, cuando el
+    #                     sitio este publicado: el correo pesa menos)
+    #   Firma6-local.htm  imagenes en Firma6_archivos/, junto a la firma en la
+    #                     carpeta de Outlook; Outlook las incrusta en cada
+    #                     correo. Funciona sin publicar nada. La instala
+    #                     instalar-outlook.ps1.
+    os.makedirs(os.path.join(AQUI, 'outlook'), exist_ok=True)
+    htm = f'''<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="Generator" content="Microsoft Word 15 (filtered medium)">
+<style><!--
+ p.MsoNormal, li.MsoNormal, div.MsoNormal {{margin:0cm; font-size:11.0pt; font-family:"Calibri",sans-serif;}}
+ a:link, span.MsoHyperlink {{color:{TEXTO}; text-decoration:none;}}
+--></style>
+</head>
+<body lang="ES" link="{TEXTO}" vlink="{TEXTO}" style="margin:0;padding:0;">
+<div class="MsoNormal">
+{firma_html(base)}
+</div>
+</body>
+</html>
+'''
+    with open(os.path.join(AQUI, 'outlook', nombre), 'w', encoding='utf-8') as fh:
+        fh.write(htm)
+    p = PERSONA
+    txt = (f"{p['nombre']}\n{p['cargo']}\n\n"
+           f"Tel.:     {p['tel'][0]}\nWhatsApp: {p['whatsapp'][0]}\n"
+           f"Web:      {WEB}\nDir.:     {DIRECCION[0]}\n\n"
+           "Agencia J. E. Handal S.A. de C.V.\nIndustrial Sewing Equipment and Supplies\n")
+    with open(os.path.join(AQUI, 'outlook', 'Firma6.txt'), 'w', encoding='utf-8-sig') as fh:
+        fh.write(txt)
+
+
+def vista_previa():
+    pag = f'''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Firma 6 — Agencia J. E. Handal</title>
+<style>
+  body {{ font-family: system-ui, Segoe UI, Arial, sans-serif; background:#eef1f5; margin:0; padding:40px 20px; color:#222; }}
+  .hoja {{ max-width:680px; margin:0 auto; background:#fff; border-radius:10px; padding:28px 32px; box-shadow:0 2px 12px rgba(0,0,0,.08); }}
+  .cab {{ font-size:13px; color:#666; border-bottom:1px solid #eee; padding-bottom:12px; margin-bottom:18px; }}
+  .cuerpo {{ font-family:Calibri,Arial,sans-serif; font-size:15px; margin:0 0 26px; }}
+  p.nota {{ max-width:680px; margin:18px auto 0; font-size:13px; color:#666; }}
+</style>
+</head>
+<body>
+<div class="hoja">
+  <div class="cab"><b>Para:</b> cliente@ejemplo.com &nbsp;·&nbsp; <b>Asunto:</b> Vista previa de la firma</div>
+  <div class="cuerpo">Buen día,<br><br>Así se verá la firma al final de cada correo.<br><br>Saludos,</div>
+{firma_html('')}
+</div>
+<p class="nota">Firma 6 · igual que la 5, pero las empresas del grupo corren en carrusel junto a Grupo ATRIA, que queda fijo. El logo y los iconos enlazan a la web y a las redes. Las imágenes
+de esta página son las mismas que usa la firma de Outlook desde {SITIO}</p>
+</body>
+</html>
+'''
+    with open(os.path.join(AQUI, 'index.html'), 'w', encoding='utf-8') as fh:
+        fh.write(pag)
+
+
+# --- Principal ---------------------------------------------------------------
+if __name__ == '__main__':
+    ruta = os.path.join(AQUI, 'firma6-grupo.gif')
+    tam, frames, ciclo = tira_grupo_gif(ruta, ANCHO_TIRA * 2)
+    salidas = [(ruta, '%dx%d, %d frames, ciclo %.1f s -> se muestra a %dx%d'
+                % (tam[0], tam[1], frames, ciclo / 1000, tam[0] // 2, tam[1] // 2))]
+    ruta = os.path.join(AQUI, 'firma6-logo.gif')
+    tam, frames = logo_gif(ruta)           # antes del HTML: fija LOGO_W/H
+    LOGO_W, LOGO_H = tam[0] // 2, tam[1] // 2
+    salidas.append((ruta, '%dx%d, %d frames -> se muestra a %dx%d'
+                    % (tam[0], tam[1], frames, LOGO_W, LOGO_H)))
+    outlook(SITIO)
+    outlook('Firma6_archivos/', 'Firma6-local.htm')
+    vista_previa()
+    for nombre in REDES:
+        ruta = os.path.join(AQUI, 'firma6-%s.png' % nombre)
+        # aire en el borde: los circulos tocaban el limite de la imagen y
+        # Outlook los recortaba al escalar
+        cuadrado(icono_ai(nombre), LADO_RED, aire=0.04).save(ruta, optimize=True)
+        salidas.append((ruta, '%dx%d -> 28x28' % (LADO_RED, LADO_RED)))
+    for nombre in CONTACTO:
+        ruta = os.path.join(AQUI, 'firma6-c-%s.png' % nombre)
+        cuadrado(icono_ai(nombre), LADO_CONTACTO, aire=0.06).save(ruta, optimize=True)
+        salidas.append((ruta, '%dx%d -> 18x18' % (LADO_CONTACTO, LADO_CONTACTO)))
+    ruta = os.path.join(AQUI, 'firma6-atria.png')
+    tam = atria_png(ruta)
+    salidas.append((ruta, '%dx%d -> %dx%d' % (tam[0], tam[1], ATRIA_W, ATRIA_H)))
+    ruta = os.path.join(AQUI, 'firma6-linea.png')
+    tam = linea(ruta)
+    salidas.append((ruta, '%dx%d -> %dx%d' % (tam[0], tam[1], tam[0] // 2, tam[1] // 2)))
+
+    for ruta, extra in salidas:
+        datos = open(ruta, 'rb').read()
+        print('%-22s %7d bytes  %s' % (os.path.basename(ruta), len(datos), extra))
+        print('  sha256  %s' % hashlib.sha256(datos).hexdigest())

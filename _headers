@@ -1,0 +1,7 @@
+# Cache moderado: si actualizas una imagen, se propaga en ~1 hora.
+# No usar max-age largo (los correos ya enviados se quedarian con la version
+# vieja mucho tiempo).
+/firma6-*
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff

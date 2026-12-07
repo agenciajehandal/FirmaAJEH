@@ -1,0 +1,10 @@
+# Las URLs de firma6-*.gif/png quedan incrustadas en TODOS los correos enviados
+# con la firma "Firma6". Nunca renombrarlas ni moverlas. Si algun dia hiciera
+# falta, dejar aqui un rewrite 200 (no 301: algunos clientes de correo no
+# siguen redirecciones al cargar imagenes).
+
+# Las fuentes viajan en la carpeta para que el proyecto sea reproducible, pero
+# no tienen por que ser publicas (incluyen el correo de ejemplo).
+/_fuentes/*   /no-existe   404!
+/outlook/*    /no-existe   404!
+/generar-firma6.py   /no-existe   404!
