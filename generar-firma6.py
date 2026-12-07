@@ -325,7 +325,7 @@ def linea(ruta):
 # para la vista previa local (imagenes relativas). El texto va VIVO, como en el
 # ejemplo de Focus: se puede seleccionar, los telefonos se marcan desde el
 # movil y no depende de que el cliente descargue imagenes.
-SITIO = 'https://firma6.netlify.app/'   # cambiar aqui si Netlify da otro nombre
+SITIO = 'https://firmacorreoageh.netlify.app/'   # sitio Netlify conectado al repo FirmaAJEH
 WEB = 'https://agenciajehandal.com/'
 
 PERSONA = {

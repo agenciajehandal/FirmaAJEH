@@ -15,8 +15,10 @@ Tech que mandó lferrera (correo «LINK PAGINA WEB EN FIRMA», guardado en
 Grupo ATRIA a la izquierda y sus empresas a la derecha: deja implícito que la
 agencia es miembro del grupo.
 
-Sitio de Netlify: **pendiente**. Todo apunta a `https://firma6.netlify.app/`
-(constante `SITIO` en `generar-firma6.py`).
+Sitio de Netlify: **https://firmacorreoageh.netlify.app/**, conectado al repo
+https://github.com/agenciajehandal/FirmaAJEH (rama main): cada push se publica
+solo. Constante `SITIO` en `generar-firma6.py`. Las URLs de las imagenes quedan
+en todos los correos enviados: no renombrar archivos ni el sitio.
 
 ## Qué contiene
 
