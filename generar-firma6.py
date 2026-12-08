@@ -423,6 +423,9 @@ def firma_html(base, p=None):
  <tr><td colspan="2" style="padding:12px 0 8px;">
   <table role="presentation" width="{ANCHO_TOTAL}" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:{ANCHO_TOTAL}px;">
    <tr>
+    <td align="left" style="padding:0 0 5px;font-family:{FUENTE};font-size:11px;line-height:14px;mso-line-height-rule:exactly;font-weight:bold;letter-spacing:0.5px;color:{TEXTO};white-space:nowrap;">Follow us</td>
+   </tr>
+   <tr>
     <td align="left" valign="middle" style="padding:0;">{redes}</td>
    </tr>
   </table>
